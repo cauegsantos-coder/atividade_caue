@@ -1,0 +1,232 @@
+/* =========================================
+   Paleta de Cores e Estilos Globais
+   ========================================= */
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-color: #2c7a7b; /* Teal */
+  --accent-color: #ed8936;    /* Laranja Acobreado */
+  --bg-color: #f7fafc;
+  --text-main: #2d3748;
+  --text-light: #718096;
+  --panel-bg: #ffffff;
+  --border-color: #e2e8f0;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte mais moderna */
+  background-color: var(--bg-color);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  color: var(--text-main);
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   Área de Formulário (Visualização na Tela)
+   ========================================= */
+.container-form {
+  max-width: 850px;
+  margin: 0 auto 40px auto;
+  background: var(--panel-bg);
+  padding: 30px;
+  border-radius: 15px; /* Bordas mais redondas */
+  box-shadow: 0 10px 25px rgba(118, 75, 162, 0.15); /* Sombra colorida suave */
+  border-top: 5px solid #764ba2; /* Detalhe no topo */
+}
+
+h1 {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 28px;
+  font-weight: 800;
+  margin-top: 0;
+  text-align: center;
+}
+
+.secao-form {
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: #fdfbff;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.secao-form h3 {
+  color: var(--secondary-color);
+  font-size: 19px;
+  margin-top: 0;
+  border-bottom: 2px solid #b2f5ea;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.campo label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #4a5568;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px 15px;
+  box-sizing: border-box;
+  border: 2px solid var(--border-color); /* Borda mais grossa */
+  border-radius: 6px;
+  font-family: inherit;
+  transition: all 0.3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #a3bffa;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+}
+
+/* Tabela de Input colorida */
+.tabela-input { width: 100%; border-collapse: separate; border-spacing: 0 5px; }
+.tabela-input th { text-align: left; font-size: 14px; color: var(--secondary-color); padding: 0 10px 10px 10px; }
+.tabela-input td { padding: 0 5px; }
+.tabela-input input { border-color: #e2e8f0; background-color: white; }
+.tabela-input input:focus { border-color: var(--secondary-color); }
+
+/* Botões Vibrantes */
+.botoes { display: flex; gap: 15px; justify-content: center; margin-top: 30px; }
+button {
+  padding: 12px 24px; cursor: pointer; border: none; border-radius: 8px;
+  font-weight: bold; font-size: 15px; text-transform: uppercase; letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11);
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1); }
+
+/* Botão Azul/Roxo (Padrão) */
+button:nth-child(1) { background-color: #667eea; color: white; }
+button:nth-child(1):hover { background-color: #5a67d8; }
+
+/* Botão Laranja (PDF) */
+.btn-destaque { background-color: var(--accent-color); color: white; }
+.btn-destaque:hover { background-color: #dd6b20; }
+
+/* Botão Teal (Imprimir) */
+button:nth-child(3) { background-color: var(--secondary-color); color: white; }
+button:nth-child(3):hover { background-color: #285e61; }
+
+
+/* =========================================
+   Estilos do Relatório (Papel Timbrado Colorido) 
+   ========================================= */
+#relatorio {
+  visibility: hidden;
+  position: absolute;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 15mm;
+  background-color: white;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  box-sizing: border-box;
+  font-size: 15px;
+  border: 1px solid #ddd;
+}
+
+/* Header colorido */
+.timbrado-header {
+  display: flex;
+  align-items: center;
+  background-color: #faf5ff; /* Fundo roxo bem claro */
+  border-bottom: 5px solid var(--accent-color); /* Linha laranja grossa */
+  padding: 20px;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 25px;
+}
+
+.logo-falsa {
+  background: var(--primary-gradient); /* Gradiente na logo */
+  color: white;
+  font-size: 28px; font-weight: 900;
+  padding: 20px 25px; margin-right: 25px;
+  border-radius: 12px; letter-spacing: 2px;
+  box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+}
+
+.dados-empresa h2 { margin: 0 0 5px 0; font-size: 20px; color: #5a32a3; }
+.dados-empresa p { margin: 2px 0; font-size: 13px; color: var(--text-light); }
+
+.titulo-doc { 
+  text-align: center; font-size: 24px; font-weight: 800; 
+  color: var(--text-main); letter-spacing: 2px; margin-bottom: 25px;
+  position: relative; padding-bottom: 10px;
+}
+.titulo-doc::after { /* Linha decorativa embaixo do título */
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100px; height: 3px; background: var(--primary-gradient);
+}
+
+/* Box de info com borda colorida */
+.box-info {
+  border: 2px solid #e9d8fd; border-radius: 8px;
+  padding: 15px 20px; margin-bottom: 25px;
+  background-color: #fff;
+}
+
+.info-linha { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.info-linha p { margin: 0; }
+.info-linha strong { color: #5a32a3; } /* Negritos em roxo */
+
+/* Tabela de Itens Colorida */
+.tabela-itens { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+.tabela-itens th, .tabela-itens td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+
+.tabela-itens th { 
+  background-color: var(--secondary-color); /* Fundo Teal */
+  color: white; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; 
+}
+.tabela-itens tbody tr:nth-child(even) { background-color: #f1faf9; } /* Linhas alternadas teal claro */
+
+.text-right { text-align: right !important; }
+
+/* Destaque do Total */
+.valor-total-destaque { 
+  font-weight: 800; font-size: 18px; 
+  color: #22543d; background-color: #c6f6d5; /* Verde vivo */
+  border-top: 2px solid #48bb78 !important;
+}
+
+.box-obs { 
+  min-height: 70px; padding: 15px; border-left: 5px solid var(--accent-color); 
+  background-color: #fffaf0; margin-bottom: 50px; border-radius: 4px;
+}
+.box-obs p { margin: 0 0 5px 0; }
+.box-obs p strong { color: #dd6b20; }
+
+.assinaturas { display: flex; justify-content: space-around; margin-top: 60px; }
+.assinatura-box { width: 40%; text-align: center; color: var(--text-main); }
+.linha-assinatura { border-top: 2px solid #5a32a3; margin-bottom: 10px; } /* Linha da assinatura roxa */
+
+/* =========================================
+   Regras de Impressão (Mantendo cores)
+   ========================================= */
+@media print {
+  body { visibility: hidden; background: white; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .container-form { display: none; }
+  #relatorio { 
+    visibility: visible; position: static; box-shadow: none; border: none;
+    width: 100%; padding: 10mm; margin: 0; 
+  }
+  /* Garante que os navegadores imprimam os fundos coloridos */
+  .timbrado-header, .logo-falsa, .tabela-itens th, .tabela-itens tbody tr:nth-child(even), .valor-total-destaque, .box-obs {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

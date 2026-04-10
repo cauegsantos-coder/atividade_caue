@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Orçamentos</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container-form">
+    <h1>Emissor de Orçamento Comercial</h1>
+    <p>Preencha os dados do cliente e os itens (até 8) para gerar o documento.</p>
+
+    <div class="secao-form">
+      <h3>Dados Gerais e do Cliente</h3>
+      <div class="grid-2">
+        <div class="campo"><label>Data de Emissão:</label><input type="date" id="inData"></div>
+        <div class="campo"><label>Validade (Dias):</label><input type="number" value="15" id="inValidade"></div>
+        <div class="campo"><label>Nome do Cliente/Empresa:</label><input type="text" id="inCliente" placeholder="Ex: João da Silva"></div>
+        <div class="campo"><label>CPF/CNPJ:</label><input type="text" id="inDoc" placeholder="000.000.000-00"></div>
+        <div class="campo"><label>Condição de Pagamento:</label><input type="text" id="inPagamento" placeholder="Ex: 3x sem juros no cartão"></div>
+      </div>
+    </div>
+
+    <div class="secao-form">
+      <h3>Itens do Orçamento (Mín. 1, Máx. 8)</h3>
+      <table class="tabela-input">
+        <thead>
+          <tr>
+            <th>Descrição do Item/Serviço</th>
+            <th width="80px">Qtd.</th>
+            <th width="120px">Valor Unit. (R$)</th>
+          </tr>
+        </thead>
+        <tbody id="inputItens">
+          <tr><td><input type="text" id="desc1"></td><td><input type="number" id="qtd1"></td><td><input type="number" id="val1"></td></tr>
+          <tr><td><input type="text" id="desc2"></td><td><input type="number" id="qtd2"></td><td><input type="number" id="val2"></td></tr>
+          <tr><td><input type="text" id="desc3"></td><td><input type="number" id="qtd3"></td><td><input type="number" id="val3"></td></tr>
+          <tr><td><input type="text" id="desc4"></td><td><input type="number" id="qtd4"></td><td><input type="number" id="val4"></td></tr>
+          <tr><td><input type="text" id="desc5"></td><td><input type="number" id="qtd5"></td><td><input type="number" id="val5"></td></tr>
+          <tr><td><input type="text" id="desc6"></td><td><input type="number" id="qtd6"></td><td><input type="number" id="val6"></td></tr>
+          <tr><td><input type="text" id="desc7"></td><td><input type="number" id="qtd7"></td><td><input type="number" id="val7"></td></tr>
+          <tr><td><input type="text" id="desc8"></td><td><input type="number" id="qtd8"></td><td><input type="number" id="val8"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="secao-form">
+      <h3>Finalização</h3>
+      <div class="campo">
+        <label>Nome do Responsável (Emissor):</label>
+        <input type="text" id="inEmissor" placeholder="Seu Nome">
+      </div>
+      <div class="campo">
+        <label>Observações Adicionais:</label>
+        <textarea id="inObs" rows="2" placeholder="Garantia, prazos de entrega específicos, etc."></textarea>
+      </div>
+    </div>
+
+    <div class="botoes">
+      <button onclick="gerar(false, false)">Pré-visualizar</button>
+      <button onclick="gerar(true, false)" class="btn-destaque">Gerar PDF</button>
+      <button onclick="gerar(false, true)">Imprimir</button>
+    </div>
+  </div>
+
+  <div id="relatorio">
+    <div class="timbrado-header">
+      <div class="logo-falsa">NEXUS</div>
+      <div class="dados-empresa">
+        <h2>NEXUS SOLUÇÕES INTELIGENTES LTDA.</h2>
+        <p>CNPJ: 45.678.901/0001-23 | Insc. Estadual: 111.222.333</p>
+        <p>Rua da Inovação, 500 - Centro, São Paulo/SP | (11) 4002-8922</p>
+      </div>
+    </div>
+
+    <h1 class="titulo-doc">ORÇAMENTO COMERCIAL</h1>
+
+    <div class="box-info">
+      <div class="info-linha"><p><strong>Cliente:</strong> <span id="outCliente"></span></p><p><strong>CPF/CNPJ:</strong> <span id="outDoc"></span></p></div>
+      <div class="info-linha"><p><strong>Data de Emissão:</strong> <span id="outData"></span></p><p><strong>Validade da Proposta:</strong> <span id="outValidade"></span> dias</p></div>
+      <div class="info-linha"><p><strong>Condição de Pagamento:</strong> <span id="outPagamento"></span></p></div>
+    </div>
+
+    <table class="tabela-itens">
+      <thead>
+        <tr>
+          <th>Item / Descrição</th>
+          <th>Qtd.</th>
+          <th>V. Unitário</th>
+          <th>Total do Item</th>
+        </tr>
+      </thead>
+      <tbody id="outItens">
+        </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" class="text-right"><strong>VALOR TOTAL DO ORÇAMENTO:</strong></td>
+          <td id="outTotalGeral" class="valor-total-destaque">R$ 0,00</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="box-obs">
+      <p><strong>Observações:</strong></p>
+      <p id="outObs"></p>
+    </div>
+
+    <div class="assinaturas">
+      <div class="assinatura-box">
+        <div class="linha-assinatura"></div>
+        <p><strong>Emissor/Consultor:</strong> <br><span id="outEmissor"></span></p>
+      </div>
+      <div class="assinatura-box">
+        <div class="linha-assinatura"></div>
+        <p><strong>De Acordo (Cliente):</strong> <br>Assinatura e Data</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
